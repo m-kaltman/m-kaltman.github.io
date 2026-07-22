@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Matthew Kaltman — Hardware Engineer</title>
+<meta name="description" content="Matthew Kaltman — Hardware Engineer. PCB design, embedded systems, power electronics, robotics."/>
+<meta property="og:title" content="Matthew Kaltman — Hardware Engineer"/>
+<meta property="og:type" content="website"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230A0A0A'/><text x='50%25' y='58%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='17' font-weight='bold' fill='white'>MK</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+:root{
+  --bg:#FAFAFA;--ink:#0A0A0A;--ink2:#2E2E2E;--muted:#6B6B6B;
+  --rule:#D4D4D4;--rule-lt:#EBEBEB;--red:#CC2200;
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'IBM Plex Sans',sans-serif;
+  --cond:'IBM Plex Sans Condensed',sans-serif;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+nav{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--ink);display:flex;align-items:center;padding:0 48px;height:52px;}
+.nav-name{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:0.04em;margin-right:auto;}
+nav ul{display:flex;list-style:none;}
+nav ul li a{display:block;padding:0 20px;height:52px;line-height:52px;font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--muted);text-decoration:none;border-left:1px solid var(--rule);transition:color 0.15s,background 0.15s;}
+nav ul li a:hover,nav ul li a.nav-active{color:var(--ink);background:var(--rule-lt);}
+.nav-resume{margin-left:20px;border-left:1px solid var(--rule);padding-left:20px;font-family:var(--mono);font-size:11px;color:var(--red);text-decoration:none;letter-spacing:0.06em;white-space:nowrap;transition:color 0.15s;}
+.nav-resume:hover{color:var(--ink);}
+#nav-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:40px;height:40px;background:none;border:none;cursor:pointer;margin-left:auto;}
+#nav-toggle span{display:block;width:20px;height:1.5px;background:var(--ink);transition:transform 0.2s,opacity 0.2s;}
+#nav-toggle.is-open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+#nav-toggle.is-open span:nth-child(2){opacity:0;}
+#nav-toggle.is-open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+#hero{border-bottom:1px solid var(--rule);padding:64px 48px 56px;display:grid;grid-template-columns:1fr auto;gap:60px;align-items:end;max-width:1200px;margin:0 auto;}
+h1{font-family:var(--cond);font-size:clamp(48px,7vw,80px);font-weight:700;color:var(--ink);line-height:1;letter-spacing:-0.02em;margin-bottom:14px;}
+.hero-role{font-size:16px;color:var(--muted);margin-bottom:32px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.06em;text-decoration:none;border:1px solid var(--ink);transition:background 0.15s;}
+.btn-primary:hover{background:var(--red);border-color:var(--red);}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;background:transparent;color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:0.06em;text-decoration:none;border:1px solid var(--rule);transition:border-color 0.15s;}
+.btn-secondary:hover{border-color:var(--ink);}
+.hero-facts{display:flex;flex-direction:column;gap:20px;align-items:flex-end;padding-bottom:4px;}
+.fact{text-align:right;}
+.fact-label{font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px;}
+.fact-value{font-size:14px;font-weight:500;color:var(--ink);}
+.fact-value.open{color:var(--red);}
+.page-wrap{max-width:1200px;margin:0 auto;}
+.section{padding:64px 48px;border-bottom:1px solid var(--rule);}
+.section-header{display:grid;grid-template-columns:160px 1fr;gap:48px;margin-bottom:40px;align-items:baseline;}
+.section-label{font-family:var(--mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);padding-top:6px;}
+h2{font-family:var(--cond);font-size:clamp(24px,3vw,34px);font-weight:700;color:var(--ink);letter-spacing:-0.01em;line-height:1.1;}
+.section-body{padding-left:208px;}
+.about-cols{display:grid;grid-template-columns:1fr 240px;gap:56px;align-items:start;}
+.about-text p{font-size:15px;color:var(--ink2);line-height:1.8;margin-bottom:18px;}
+.about-text p:last-child{margin-bottom:0;}
+.skills-block{border-top:1px solid var(--rule);}
+.skill-row{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--rule-lt);}
+.skill-row:last-child{border-bottom:none;}
+.skill-name{font-size:13px;color:var(--ink2);}
+.skill-note{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:0.05em;}
+.proj-table-wrap{border:1px solid var(--rule);overflow-x:auto;}
+.proj-table{width:100%;border-collapse:collapse;}
+.proj-table thead th{text-align:left;padding:11px 18px;font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule);white-space:nowrap;background:var(--bg);}
+.proj-table thead th:not(:first-child){border-left:1px solid var(--rule-lt);}
+.proj-table tbody tr{border-bottom:1px solid var(--rule-lt);transition:background 0.1s;}
+.proj-table tbody tr:last-child{border-bottom:none;}
+.proj-table tbody tr:hover{background:#F3F3F3;}
+.proj-table td{padding:15px 18px;vertical-align:top;}
+.proj-table td:not(:first-child){border-left:1px solid var(--rule-lt);}
+.proj-name{font-size:14px;font-weight:600;color:var(--ink);display:block;margin-bottom:3px;}
+.proj-year{font-family:var(--mono);font-size:10px;color:var(--muted);}
+.proj-desc{font-size:13px;color:var(--ink2);line-height:1.65;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.proj-tag{font-family:var(--mono);font-size:10px;color:var(--muted);border:1px solid var(--rule);padding:2px 7px;white-space:nowrap;}
+.proj-link{font-family:var(--mono);font-size:11px;color:var(--ink);text-decoration:none;display:block;margin-bottom:4px;transition:color 0.15s;}
+.proj-link:hover{color:var(--red);}
+.exp-list{display:flex;flex-direction:column;}
+.exp-row{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:32px 0;border-bottom:1px solid var(--rule-lt);}
+.exp-row:first-child{padding-top:0;}
+.exp-row:last-child{border-bottom:none;padding-bottom:0;}
+.exp-period{font-family:var(--mono);font-size:11px;color:var(--muted);display:block;margin-bottom:8px;}
+.exp-badge{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--rule);color:var(--muted);}
+.exp-badge.current{border-color:var(--red);color:var(--red);}
+.exp-role{font-family:var(--cond);font-size:19px;font-weight:700;color:var(--ink);margin-bottom:3px;line-height:1.2;}
+.exp-org{font-size:13px;color:var(--muted);margin-bottom:14px;}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.exp-bullets li{font-size:13px;color:var(--ink2);line-height:1.7;padding-left:16px;position:relative;}
+.exp-bullets li::before{content:'—';position:absolute;left:0;color:var(--rule);font-family:var(--mono);font-size:11px;top:1px;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.contact-intro p{font-size:15px;color:var(--ink2);line-height:1.8;margin-bottom:16px;}
+.contact-intro p:last-child{margin-bottom:0;}
+.contact-items{display:flex;flex-direction:column;border-top:1px solid var(--rule);}
+.contact-item{display:grid;grid-template-columns:100px 1fr;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule-lt);}
+.contact-item:last-child{border-bottom:none;}
+.contact-key{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
+.contact-val{font-size:13px;color:var(--ink);text-decoration:none;transition:color 0.15s;}
+a.contact-val:hover{color:var(--red);}
+footer{padding:20px 48px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;}
+.foot-text{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:0.06em;}
+#stt{position:fixed;bottom:28px;right:28px;z-index:200;width:36px;height:36px;background:var(--ink);color:var(--bg);border:none;font-family:var(--mono);font-size:14px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 0.25s;display:flex;align-items:center;justify-content:center;}
+#stt:hover{background:var(--red);}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity 0.5s ease,transform 0.5s ease;}
+.reveal.revealed{opacity:1;transform:none;}
+@media print{nav,#stt,#nav-toggle{display:none!important;}body{font-size:11px;}.section{padding:36px 0;}.section-body{padding-left:180px;}a{color:inherit;text-decoration:none;}}
+@media(max-width:900px){
+  nav{padding:0 24px;}
+  #nav-toggle{display:flex;}
+  #nav-menu{display:none;flex-direction:column;position:absolute;top:52px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--ink);z-index:99;}
+  #nav-menu.nav-open{display:flex;}
+  #nav-menu li a{border-left:none;border-bottom:1px solid var(--rule-lt);height:auto;line-height:1;padding:15px 24px;}
+  #hero{grid-template-columns:1fr;padding:48px 24px 40px;}
+  .hero-facts{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:24px;border-top:1px solid var(--rule);padding-top:24px;}
+  .fact{text-align:left;}
+  .section{padding:48px 24px;}
+  .section-header{grid-template-columns:1fr;gap:6px;margin-bottom:28px;}
+  .section-body{padding-left:0;}
+  .about-cols{grid-template-columns:1fr;}
+  .exp-row{grid-template-columns:1fr;gap:12px;}
+  .contact-grid{grid-template-columns:1fr;gap:36px;}
+  footer{padding:20px 24px;flex-direction:column;gap:6px;}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-name" href="#hero">Matthew Kaltman</a>
+  <ul id="nav-menu">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-resume" href="resume.pdf" target="_blank">Resume ↓</a>
+  <button id="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<div id="hero" data-nav-section="hero">
+  <div>
+    <h1>Matthew Kaltman</h1>
+    <p class="hero-role">Hardware Engineer — Embedded Systems, Low-Power IoT, Robotics</p>
+    <div class="hero-btns">     
+      <a class="btn-primary" href="resume.pdf" target="_blank">Download Resume ↓</a>
+      <a class="btn-secondary" href="#projects">View Projects</a>
+      <a class="btn-secondary" href="https://github.com/m-kaltman" target="_blank">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="hero-facts">
+    <div class="fact"><span class="fact-label">Current role</span><span class="fact-value">Hardware & Test Engineer</span></div>
+    <div class="fact"><span class="fact-label">Location</span><span class="fact-value">Los Angeles, CA</span></div>
+    <div class="fact" style="display:flex; flex-direction:column;">
+  <span class="fact-label">Education</span>
+  <span class="fact-value" style="font-weight:700;">University of California, Santa Cruz</span>
+  <span class="fact-value" style="font-weight:500; color:#444;">B.S. Robotics Engineering</span>
+  <span class="fact-value" style="font-weight:475; color:#666; font-size:13px;">Minor, Electrical Engineering</span>
+</div>
+    <div class="fact"><span class="fact-label">Status</span><span class="fact-value open">Open to offers</span></div>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <section class="section" id="about" data-nav-section="about">
+    <div class="section-header"><span class="section-label">About</span><h2></h2></div>
+    <div class="section-body reveal">
+      <div class="about-cols">
+        <div class="about-text">
+          <p>Throughout my academic and professional career I have found a way to blend my personal passion of nature and the outdoors with my professional passion of low-power embedded systems and robotics, especially in the context of agricultural technologies. Whether it be sensors, actuators, or signal processing implementations, I am excited to dig into the technologies that enable a more efficient and equitable society.</p>
+
+          <p>With a background in Robotics and solid understanding of how hardware and software interact with eachother and the real world, I have found a niche in my current position where I often find myself explaining code to a hardware team and explaining design choices in hardware to a software team. I enjoy bridging the gaps in understanding between teams, enabling efficient communication and offering insight on why choices are made.</p>
+
+          <p>I am looking for an exciting new oppurtunity where I can continue to grow both personally and professionally by tackling complex problems and developing systems that interact with the real world in order to bring positive change into the world.</p>
+        </div>
+        <div class="skills-block">
+          <div class="skill-row"><span class="skill-name">Altium Designer</span><span class="skill-note">Proficient</span></div>
+          <div class="skill-row"><span class="skill-name">KiCad</span><span class="skill-note">Proficient</span></div>
+          <div class="skill-row"><span class="skill-name">LTspice / SPICE</span><span class="skill-note">Proficient</span></div>
+          <div class="skill-row"><span class="skill-name">Embedded C / C++</span><span class="skill-note">Proficient</span></div>
+          <div class="skill-row"><span class="skill-name">Python</span><span class="skill-note">Competent</span></div>
+          <div class="skill-row"><span class="skill-name">AI Tools</span><span class="skill-note">Proficient</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects" data-nav-section="projects">
+    <div class="section-header"><span class="section-label">Projects</span><h2>Selected Work</h2></div>
+    <div class="section-body reveal">
+      <div class="proj-table-wrap">
+        <table class="proj-table">
+          <thead><tr>
+            <th style="width:22%">Project</th>
+            <th style="width:36%">Description</th>
+            <th style="width:28%">Stack</th>
+            <th style="width:14%">Links</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="proj-name">ASL to Text Glove</span><span class="proj-year">2023 · Class Capstone</span></td>
+              <td><p class="proj-desc">Glove based ASL recognition system that turns ASL signs to text on a screen, Enabling easier communication between those who do not know ASL and those who can only communicate via ASL.</p></td>
+              <td><div class="proj-tags"><span class="proj-tag">Embedded C</span><span class="proj-tag">Data Structures</span><span class="proj-tag">Assistive Technology</span><span class="proj-tag">Sensor Integration</span><span class="proj-tag"> Signal Processing</span></div></td>
+              <td><a class="proj-link" href="https://github.com/m-kaltman/ASL_Glove_Report/raw/main/ECE_167_Final_Project_Report.pdf" target="_blank">Paper ↗</a></td>
+            </tr>    
+            <tr>
+              <td><span class="proj-name"> VLC-enabled CSS Receiver</span><span class="proj-year">2024 · Senior Thesis</span></td>
+              <td><p class="proj-desc"><li>Reverse engineer the commercial sensing architecture currently employed in the UCSC Coastal Science Campus greenhouses.</li><li>Develop and deploy a LoRa-based Internet of Things network to monitor and
+control greenhouses.</li><li>Leverage existing greenhouse control systems by creating a prototype of an IoT tag that is powered by and
+communicated to via Visible Light Communication which is enabled by the
+supplemental lighting commonly found in protected agriculture.</li></p></td>
+              <td><div class="proj-tags"><span class="proj-tag">LTSpice</span><span class="proj-tag">MSP Series Microcontroller</span><span class="proj-tag">Embedded System Design</span><span class="proj-tag">Analog/Digital Signal Processing</span><span class="proj-tag">Kicad</span></div></td>
+              <td><a class="proj-link" href="https://github.com/m-kaltman/Senior-Thesis-Paper/raw/main/Mkaltman_Thesis_.pdf">Paper ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience" data-nav-section="experience">
+    <div class="section-header"><span class="section-label">Experience</span><h2>Where I've shipped hardware.</h2></div>
+    <div class="section-body reveal">
+      <div class="exp-list">
+        <div class="exp-row">
+          <div><span class="exp-period">2025 — Present</span><span class="exp-badge current">Current</span></div>
+          <div><div class="exp-role">Hardware & Test Engineer</div><div class="exp-org">CNKTD Technologies · Los Angeles, CA</div><ul class="exp-bullets"><li>Coordinate with overseas manufacturers to drive prototype-scale and large-scale production.</li><li>Design, manufacture, and integrate mechanical assemblies for IoT devices.</li><li>Travel to customer sites to lead initial field installation, integration, and troubleshooting of IoT devices.</li><li>Leading hardware development on two embedded sensing platforms: an RFID antenna system for package detection and a camera-based occupancy sensor for mail drop boxes</li></ul></div>
+        </div>
+       
+        <div class="exp-row">
+          <div><span class="exp-period">June 2023 - October 2024</span><span class="exp-badge">Research Associate</span></div>
+          <div><div class="exp-role">Undergraduate Researcher</div><div class="exp-org">jLab in Smart Sensing · Santa Cruz, CA</div><ul class="exp-bullets"><li>Reverse-engineered the commercial relative humidity and temperature sensing system used in the UCSC green-houses, reducing device repair costs from $1000 to $28.</li><li>Assist in researching and deploying a LoRa-enabled IoT system to monitor relative humidity and temperature in UCSC greenhouses, decreasing power consumption by x1000.</li><li>Assist in the development of a pseudo-passive IoT edge device that leverages existing supplemental lighting in
+greenhouses for communication and power through visible light communication</li></ul></div>
+        </div>
+         <div class="exp-row">
+          <div><span class="exp-period">September 2023 — December 2023</span><span class="exp-badge">Previous</span></div>
+          <div><div class="exp-role"> Student Instructor - Intro to Electronics and the EDA Toolchain</div><div class="exp-org">University of California, Santa Cruz · Santa Cruz, CA</div><ul class="exp-bullets"><li>Design and teach a 3 unit course about circuit theory, circuit prototyping, soldering, and the Electronic Design Automation (EDA) Toolchain.</li><li>Lead lectures, lab hours, and host weekend office hours to accommodate student schedules.</li><li>Grade and assess projects, labs, and homework of 22 students.</li></ul></div>
+        </div>
+        <div class="exp-row">
+          <div><span class="exp-period">2020 — 2024</span><span class="exp-badge">Education</span></div>
+          <div><div class="exp-role">B.S. Robotics Engineering</div><div class="exp-org">University of California, Santa Cruz · Santa Cruz, CA · GPA 3.65</div><ul class="exp-bullets"><li>Concentration in electromechanical systems and low power hardware design.</li><li>Senior Thesis: Visible light Chirp Spread Spectrum Receiver. </li><li>Honors in major, 2nd Place: "House of the Slug" Robotics Competition. </li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" data-nav-section="contact" style="border-bottom:none;">
+    <div class="section-header"><span class="section-label">Contact</span><h2>Open to the right role.</h2></div>
+    <div class="section-body reveal">
+      <div class="contact-grid">
+        <div class="contact-intro">
+          <p>I'm looking for full-time hardware engineering positions in robotics, embedded systems, and AgTech. I respond to every message within 24 hours.</p>
+        </div>
+        <div class="contact-items">
+          <div class="contact-item"><span class="contact-key">Email</span><a class="contact-val" href="mailto:matthewkaltman@gmail.com">matthewkaltman@gmail.com</a></div>
+          <div class="contact-item"><span class="contact-key">LinkedIn</span><a class="contact-val" href="https://www.linkedin.com/in/matthew-kaltman-41a46824b/" target="_blank">linkedin.com/in/matthew-kaltman</a></div>
+          <div class="contact-item"><span class="contact-key">GitHub</span><a class="contact-val" href="https://github.com/m-kaltman" target="_blank">github.com/m-kaltman</a></div>
+          <div class="contact-item"><span class="contact-key">Location</span><span class="contact-val">Los Angeles, CA — open to relocation</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer><span class="foot-text">Matthew Kaltman · Hardware Engineer</span><span class="foot-text">Hosted on GitHub Pages</span></footer>
+<button id="stt" aria-label="Scroll to top">↑</button>
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(els.length){var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('revealed');obs.unobserve(e.target);}});},{threshold:0.07,rootMargin:'0px 0px -32px 0px'});els.forEach(function(el){obs.observe(el);});}
+  var sections=document.querySelectorAll('[data-nav-section]');var links=document.querySelectorAll('nav ul a');
+  if(sections.length&&links.length){var no=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){var id=e.target.getAttribute('id');links.forEach(function(a){a.classList.toggle('nav-active',a.getAttribute('href')==='#'+id);});}});},{rootMargin:'-15% 0px -65% 0px'});sections.forEach(function(s){no.observe(s);});}
+  var stt=document.getElementById('stt');if(stt){window.addEventListener('scroll',function(){stt.style.opacity=window.scrollY>400?'1':'0';stt.style.pointerEvents=window.scrollY>400?'auto':'none';});stt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
+  var toggle=document.getElementById('nav-toggle');var menu=document.getElementById('nav-menu');if(toggle&&menu){toggle.addEventListener('click',function(){var open=menu.classList.toggle('nav-open');toggle.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',open);});menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('nav-open');toggle.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');});});}
+})();
+</script>
+</body>
+</html>
